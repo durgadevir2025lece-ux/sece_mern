@@ -1,5 +1,4 @@
 const User = require('../models/User');
-const auditLogger = require('../utils/auditLogger')
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken')
 exports.userLogin = async(req,res,next) =>{
@@ -35,17 +34,11 @@ exports.userLogin = async(req,res,next) =>{
 
         res.cookie('token',token,{
             httpOnly : true,
-            // secure : process.env.NODE_ENV === 'production',
-            // sameSite : 'lax',
-            secure:true,
-            semeSite:"none",
+            secure : true,
+            sameSite : "none",
             maxAge : 24 * 60 * 60 * 1000
         })
-        auditLogger.info({
-            userId:userData._id,
-            action:"LOGIN",
-            status:"SUCESSS"
-         })
+        
         res.status(200).json({
             message : "Login Successfully",
             user :{
